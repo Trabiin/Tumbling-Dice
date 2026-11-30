@@ -16,7 +16,7 @@ extends RefCounted
 ## "scene", "scene.option" or "scene.option.tier", for the linter to point at the right line.
 
 const SCENE_KEYS := ["act", "type", "goto", "on enter", "tile", "at", "token"]
-const OPTION_KEYS := ["if", "temper", "do", "goto", "reply", "challenge", "contest", "combat", "mod"]
+const OPTION_KEYS := ["if", "temper", "do", "goto", "reply", "challenge", "contest", "combat", "mod", "gift", "price"]
 const OUTCOME_KEYS := ["do", "goto", "retry", "cost"]
 const ENDING_KEYS := ["if", "do", "renown"]
 const HEADER_KEYS := ["title", "id", "patron", "start", "arc", "order", "pitch", "offer", "expires", "missed", "teller", "pouch", "saddle", "stakes"]
@@ -304,6 +304,19 @@ class _State:
 				if not option[kind].has("mods"):
 					option[kind].mods = []
 				option[kind].mods.append([val.substr(0, sep).strip_edges(), Lex.kv(val.substr(sep + 2), self)])
+			"gift", "price":
+				# The approach just above gets its own gift (Success, Triumph) or price (Fail).
+				if not option.has("approaches") or option.approaches.is_empty():
+					err("%s: goes right after an approach line, as '%s: label :: effects' (or '%s: none')." % [key, key, key])
+					return
+				if val == "none":
+					option.approaches[-1][key] = {}
+					return
+				var sep := val.find(" :: ")
+				if sep < 0:
+					err("%s: takes 'label :: effects', e.g. 'price: The guards hear you (lose 2 Grit) :: grit -2', or 'none'." % key)
+					return
+				option.approaches[-1][key] = {"label": val.substr(0, sep).strip_edges(), "effects": _effects(val.substr(sep + 4))}
 			_:
 				err("'%s:' does not belong to an option." % key)
 

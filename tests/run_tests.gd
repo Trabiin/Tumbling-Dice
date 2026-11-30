@@ -29,6 +29,7 @@ const Board := preload("res://scripts/rules/board.gd")
 const Forge := preload("res://scripts/rules/forge.gd")
 const Patrons := preload("res://scripts/rules/patrons.gd")
 const Mood := preload("res://scripts/rules/mood.gd")
+const Manner := preload("res://scripts/rules/manner.gd")
 const TaleState := preload("res://scripts/rules/tale_state.gd")
 const Settings := preload("res://scripts/game/settings.gd")
 const Controls := preload("res://scripts/game/controls.gd")
@@ -413,6 +414,26 @@ func test_challenges() -> void:
 	tr.apply(ts, ev, b)
 	eq(tr.danger, 1, "clock ticks")
 	check(not tr.over or tr.high_table_hit, "trial continues")
+	# The approach is chosen before the Hand is drawn, and judged from the Pouch.
+	var acamp := Campaign.new()
+	acamp.new_campaign()
+	var rr := Runner.new()
+	rr.start(Tales.load_tale(Tales.DROWNED_BELL), acamp, 5)
+	var abot := Bot.new()
+	var guard := 0
+	while rr.phase != "approach" and rr.phase != "ending" and guard < 200:
+		abot.step(rr)
+		guard += 1
+	eq(rr.phase, "approach", "a bot reaches an approach")
+	if rr.phase == "approach":
+		eq(rr.pouch.hand.size(), 0, "no Hand is drawn before the approach is chosen")
+		var ao: Dictionary = rr.approach_odds(0, 60)
+		check(ao.chance >= 0.0 and ao.chance <= 1.0 and Manner.read_word(ao.chance) != "", "an approach gets a word, not a number")
+		rr.pick_approach(0)
+		check(rr.pouch.hand.size() > 0, "the Hand is drawn once the approach is chosen")
+	eq(Manner.read_word(0.9), "Your strength", "high odds read as a strength")
+	eq(Manner.read_word(0.1), "Long shot", "low odds read as a long shot")
+	check(not Manner.price({"aspect": "might"}).is_empty() and Manner.price({"aspect": "ward"}).is_empty(), "force has a price, patience has none")
 	# Last Stand takes the whole hand at full value
 	var ls = Challenge.last_stand(5)
 	eq(ls.effort, 5, "Last Stand throws the whole Hand")
@@ -497,6 +518,15 @@ func test_format() -> void:
 	eq(o.approaches[0], {"aspect": "might", "text": "Hit it.", "set": {"progress": 19}}, "approach with overrides")
 	eq(o.outcomes.mixed.text, "Hm. It continues.", "outcome text continues over lines")
 	eq(o.outcomes.mixed.costs[0], {"label": "Lose 3 Grit", "effects": [["grit", -3]]}, "costs")
+	# An approach's own gift and price.
+	var t3: Dictionary = Parser.parse("title: T\nid: t\nstart: a\n## a: A\n* f: F.\n  challenge: kind=test\n  approach ward: Wait.\n    price: The cold (lose 1 Grit) :: grit -1\n  approach might: Hit.\n    gift: none\n  > success: Ok.\n").tale
+	var o3: Dictionary = t3.scenes.a.options[0]
+	eq(o3.approaches[0].price, {"label": "The cold (lose 1 Grit)", "effects": [["grit", -1]]}, "an approach's own price")
+	eq(Manner.price(o3.approaches[0]).label, "The cold (lose 1 Grit)", "it replaces the aspect's price")
+	eq(Manner.gift(o3.approaches[1]), {}, "gift: none takes the default away")
+	eq(Manner.gift(o3.approaches[0]), Manner.MANNERS.ward.gift, "and the other part keeps the aspect's default")
+	eq(Parser.parse(Writer.write(t3)).tale.scenes.a.options[0].approaches, o3.approaches, "gift and price survive writing the tale")
+	check(Parser.parse("title: T\nid: t\nstart: a\n## a: A\n* f: F.\n  challenge: kind=test\n  price: x :: grit -1\n").errors.size() == 1, "a price with no approach above it is an error")
 	# Errors carry line numbers.
 	var bad := Parser.parse("title: T\nid: t\nstart: a\n## a: A\n* x: X\n  goto: a\n  this is stray text\n  > perhaps: no\n")
 	eq(bad.errors.size(), 2, "two mistakes, two errors")

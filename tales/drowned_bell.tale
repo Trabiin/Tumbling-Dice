@@ -88,8 +88,12 @@ Doors are barred. One window is lit: the Drowned Lamb, the only inn. Down the sh
 * lamb: Go where people talk: the Drowned Lamb.
   contest: opponent=odile title="Getting Odile to talk"
   approach guile: Spin her a story: you're a bell-founder, come to buy the old bronze.
+    price: Half the room heard you lie, and Marrowmere talks (lose 1 Standing with Marrowmere) :: standing marrowmere -1
   approach grace: Charm the room: a song, a joke, a round for the fishermen.
+    price: The round was on you, and they drank deep (lose 4 Coin) :: coin -4
+    gift: The fishermen take you for one of their own (+1 Standing with Marrowmere) :: standing marrowmere 1
   approach might: Arm-wrestle the boatmen until someone respects you enough to talk.
+    price: The biggest one nearly takes your arm off (lose 3 Grit) :: grit -3
   > triumph: By the third round the whole inn is talking at once. Odile leans close: smugglers work the north cove, and their boss, Mother Kettle, has been out on the lake every night the bell rang. Then the fishermen insist on buying your drinks.
     do: flag rumour_smugglers; coin 10; rumour kettle_lake "Mother Kettle's smugglers are out on the lake when the bell rings."
     goto: tolls
@@ -132,6 +136,7 @@ Doors are barred. One window is lit: the Drowned Lamb, the only inn. Down the sh
   approach grace: Row by feel, quiet oars, reading the swell.
   approach lore: Steer by the stars through the gaps in the fog.
   approach might [progress=19]: Pull hard and straight against the current.
+    price: Your hands are blistered raw on the oars (1 Fatigue, lose 2 Grit) :: fatigue 1; grit -2
   > triumph: You row straight through the dark as if the lake wanted you there, and step ashore at the lakeside shrine with time to spare. Behind you, the bell begins to ring, and you hear the village screaming. You were not there.
     do: fatigue 2; flag rowed_out; temper mercy -1
     goto: waystone
@@ -207,6 +212,8 @@ Out of the shallows, two figures wade ashore. Grey men in sodden wool, lake wate
   approach lore: Keep your distance and study the path they take.
   approach grace: Shadow them close, rooftop to rooftop.
   approach guile: Smear yourself with lake mud and walk among them.
+    price: One of them turns its drowned face to you, and knows (lose 3 Grit) :: grit -3
+    gift: You hear what the Drowned whisper to each other (+2 Fate) :: fate 2
   > triumph: They take a fisherman, and you let them. You follow them all the way to the abbey stair, and on its lowest step you find runes cut fresh, as if by fingernails. You copy them.
     do: flag drowned_path; flag rune_fragment; flag fisherman_lost
     goto: fork
@@ -273,6 +280,7 @@ On a high desk, out of the water, one candle stub is still standing, and beside 
   approach lore: Read the Register line by line, in the sisters' old hand.
   approach grace: Dive for the sunken ledgers, quick, before the candle dies.
   approach ward [progress=22 danger=4]: Shield the candle with your body and work slowly.
+    price: none
   > triumph: The last page, the last line, in a different ink: [i]Ysolde of Marrowmere, Abbess, who rang the bell while the water rose, that the village might wake. She did not leave the tower.[/i] Pressed between the pages is a single jade rosary bead.
     do: flag abbess_name; flag rosary_bead
     goto: waystone
@@ -328,6 +336,8 @@ The north cove: a cave mouth full of boats, barrels and lamp smoke. At a table m
   contest: opponent=kettle title="Haggling with Mother Kettle"
   mod: kettle_warned => resolve=3
   approach guile: Out-bluff a bluffer. Dice on the table.
+    price: She bluffs better, and takes your stake (lose 5 Coin) :: coin -5
+    gift: She laughs and pours you her good brandy (+5 Coin, +1 Grit) :: coin 5; grit 1
   approach grace: Flatter her. She was famous once, in certain ports.
   approach lore: Quote smugglers' law at her: a debt to the drowned binds all boats.
   > triumph: Kettle laughs until she has to wipe her eyes. "Oh, I like you." Her crew will hold the Bell Chamber stairs for you, and she slides a brass die across the table: the Smuggler's Hook, for friends. "Bring it back."
@@ -373,6 +383,7 @@ The north cove: a cave mouth full of boats, barrels and lamp smoke. At a table m
   temper: mercy -1
   contest: opponent=kettle_threat title="Leaning on Mother Kettle"
   approach might: Put your fist through her table.
+    price: Her crew remember it (lose 1 Standing with the Thieves' Guild) :: standing guild -1
   approach guile: Describe, in detail, the Duke's new tax on smuggled brandy.
   approach ward: Stand there, unmoved, until she blinks.
   > triumph: Kettle goes pale under the grey. "Fine. Fine! Take the boys." Her crew will be at the stairs, sullen, and her Hook die is tossed at your feet.
@@ -579,6 +590,7 @@ The Drowned Abbess. Mother Ysolde, forty years under the lake, her habit driftin
   approach grace: Take the rope and find the note by feel.
   approach lore: Ring the abbey's last office: three, then nine, then one.
   approach might: Haul the bell over with everything you have.
+    price: The bell swings back and catches you full in the chest (lose 4 Grit) :: grit -4
   > triumph: One note. Not the low drowning toll but a clear high call, the morning bell. The Abbess lifts her face to it like sunlight. Then she and all the Drowned are gone, and you are standing in an empty chamber, in silence, with the rope in your hands.
     do: flag climax freed; regard 1
     goto: ending
@@ -601,6 +613,7 @@ The Drowned Abbess. Mother Ysolde, forty years under the lake, her habit driftin
   approach ward: Stand between her and the ropes, and hold.
   approach might: Drive the Drowned back from the crew.
   approach guile: Lead her off into the dark of the chamber.
+    price: You lose yourself in the drowned dark for too long (2 Fatigue) :: fatigue 2
   > triumph: The bell comes up out of the water on twenty ropes, streaming weed, and the moment it breaks the surface the Abbess simply stops, mid-step, and sinks like a stone. The Drowned go with her. Kettle is already counting.
     do: flag climax salvaged
     goto: ending

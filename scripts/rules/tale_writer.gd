@@ -108,6 +108,9 @@ static func _option(o: Dictionary, out: Array[String]) -> void:
 		if not ap.get("set", {}).is_empty():
 			head += " [%s]" % kv(ap.set)
 		out.append(head + ": " + ap.text)
+		for part in ["gift", "price"]:
+			if ap.has(part):
+				out.append("    %s: %s" % [part, "none" if ap[part].is_empty() else "%s :: %s" % [ap[part].label, effects(ap[part].effects)]])
 	var outs: Dictionary = o.get("outcomes", {})
 	for key in outs:
 		var oc: Dictionary = outs[key]

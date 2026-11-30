@@ -132,6 +132,34 @@ stakes: 2
 - `mod: condition => key=value`: changes the challenge when the condition holds, for example `resolve=3`, `progress=-4`, `no_wardens=true` or `bell=true`.
 - `approach aspect: text`: one way to go about it. Write two or three per challenge or contest. `approach might [progress=19 danger=2]: text` also changes the challenge for that approach.
 
+  The player picks the approach **before** the Hand is drawn, and sees only a word for how it suits
+  their Pouch ("Your strength", "Fair chance", "A stretch", "Long shot"), never a percentage. Each
+  approach also carries its aspect's own gift on a Success or Triumph and its own price on a Fail, on
+  top of the outcome you write (`scripts/rules/manner.gd`):
+
+  | Aspect | Gift (Success, Triumph) | Price (Fail) |
+  |---|---|---|
+  | might | +2 Grit | lose 2 Grit |
+  | guile | +3 Coin | lose 3 Coin |
+  | lore | +1 Fate | 1 Fatigue |
+  | grace | +1 Grit, shake off 1 Fatigue | best die set aside until the Waystone |
+  | ward | +1 Grit | none |
+
+  Give an approach its own gift or price with `gift:` or `price:` lines right under it, in the same
+  `label :: effects` form as a cost. `none` takes the default away. A Mixed result has its own costs, so
+  approaches never touch it.
+
+  ```
+  approach ward: Wait it out under the bridge.
+  approach guile: Bluff past the toll-keeper.
+    price: He remembers your face (lose 1 Standing with the Crown) :: standing crown -1
+  approach might: Kick the gate in.
+    gift: The road is yours (+2 Grit, +1 Fate) :: grit 2; fate 1
+  ```
+
+  Write the price so that it belongs to the approach: what force breaks, what a lie costs, what time
+  does. The point is that the approach is a character choice with its own risk, not the biggest number.
+
 **Outcome:** `do: effects`, `goto: id`, `retry: option-id` (offer the named option again, used for "fight instead"), and `cost: label :: effects`. A Mixed outcome offers two or more costs, and the player picks one.
 
 **Ending:** `if: condition`, `do: effects`, `renown: n` (Renown for this ending, 1 to 5; the default is 2 for a win and 0 for a defeat, and a tale with a Triumph in it earns 1 more).
