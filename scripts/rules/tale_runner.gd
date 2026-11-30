@@ -6,7 +6,7 @@ extends RefCounted
 ##   choose     pick(option_index)              a scene's options are on the table
 ##   wager      pick_wager(die_or_null)          stake a die on the tale
 ##   prepare    done_prepare()                   pack the Pouch at the tavern
-##   approach   pick_approach(i)                 how you go about it (the Hand is already drawn)
+##   approach   pick_approach(i)                 how you go about it (then the Hand is drawn)
 ##   foe_throw  set_foe_values(values)           the foe / opponent throws first (or auto_foe_throw)
 ##   throw      submit_throw(thrown)             choose dice, throw them, report the settled faces
 ##   quake      apply_rethrow(map)               the tray quakes: dice under 3 are re-thrown
@@ -33,6 +33,7 @@ const Teller := preload("res://scripts/rules/teller.gd")
 const Cond := preload("res://scripts/rules/conditions.gd")
 const Forge := preload("res://scripts/rules/forge.gd")
 const Mood := preload("res://scripts/rules/mood.gd")
+const Manner := preload("res://scripts/rules/manner.gd")
 
 const TIER_KEYS := ["fail", "mixed", "success", "triumph"]
 
@@ -57,6 +58,7 @@ var tier := -1
 var outcome: Dictionary = {}
 var pending_goto := ""
 var pending_retry := ""
+var outcome_key := ""              # fail, mixed, success, triumph or caught
 var transcript: Array = []         # [{text, style}]
 var events: Array = []             # notable things the table may want to stage (gains, wounds...)
 var coin_gained := 0
@@ -184,13 +186,13 @@ func visible_options() -> Array:
 func pick(i: int) -> void:
 	var opts := visible_options()
 	option = opts[i]
+	approach = {}
 	state.choices.append([scene.id, option.id])
 	_say(option.text, "choice")
 	for track in option.get("temper", {}):
 		state.move_temper(track, option.temper[track])
 	if option.has("challenge") or option.has("contest"):
-		# The Hand is drawn before you choose how to go about it.
-		_refill()
+		# You choose how to go about it first; the Hand is drawn after (manner.gd).
 		_set_phase("approach")
 	elif option.has("combat"):
 		_start_combat()
@@ -261,6 +263,7 @@ func approaches() -> Array:
 func pick_approach(i: int) -> void:
 	approach = approaches()[i]
 	_say(approach.text, "choice")
+	_refill()
 	if option.has("challenge"):
 		var def := challenge_def(approach)
 		active = {"type": "challenge", "run": Challenge.create(def, approach.aspect)}
@@ -306,17 +309,14 @@ func _mods(list: Array) -> Dictionary:
 	return out
 
 
-func approach_odds(i: int) -> Dictionary:
+## How an approach suits the Pouch, before the Hand is drawn. `chance` is the chance of a Success
+## or better; the table shows it only as a word (Manner.read_word), never as a number.
+func approach_odds(i: int, samples := 200) -> Dictionary:
 	var appr: Dictionary = approaches()[i]
 	if option.has("challenge"):
-		return Odds.approach_odds(challenge_def(appr), appr.aspect, pouch.hand, throw_ctx("test"), pouch, 250)
-	# Contests: how well the Hand matches, as expected value per die.
+		return Odds.approach_odds(challenge_def(appr), appr.aspect, pouch, throw_ctx("test"), samples)
 	var c = Contest.create(Mood.opponent(campaign, Foes.opponent(option.contest.opponent), stakes()), appr.aspect, _mods(option.contest.get("mods", [])))
-	var best := Odds.pick(pouch.hand, [{"aspect": appr.aspect}], c.effort)
-	var e := 0.0
-	for d in best:
-		e += Odds.expected_in(d, appr.aspect)
-	return {"expected": e, "resolve": c.resolve, "catch": c.catch_odds(best)}
+	return Odds.contest_approach(c, pouch, samples)
 
 
 # ------------------------------------------------------------------ throwing
@@ -873,6 +873,7 @@ func defy(yes: bool) -> void:
 
 func _resolve(t: int, caught: bool) -> void:
 	var key: String = "caught" if caught else TIER_KEYS[t]
+	outcome_key = key
 	var outs: Dictionary = option.get("outcomes", {})
 	outcome = outs.get(key, outs.get("success", {}))
 	_say(S.TIER_NAMES[t] if not caught else "Caught", "tier_%s" % key)
@@ -910,9 +911,26 @@ func _apply_outcome(extra: Array) -> void:
 		_effect(e)
 	for e in extra:
 		_effect(e)
+	_manner()
 	pending_goto = outcome.get("goto", "")
 	pending_retry = outcome.get("retry", "")
 	_after_effects()
+
+
+## The approach's own gift (Success, Triumph) or price (Fail), on top of the outcome.
+func _manner() -> void:
+	if approach.is_empty() or not active.get("type", "") in ["challenge", "contest"]:
+		return
+	var part: Dictionary = {}
+	if outcome_key in ["success", "triumph"]:
+		part = Manner.gift(approach)
+	elif outcome_key == "fail":
+		part = Manner.price(approach)
+	if part.is_empty():
+		return
+	_say(part.label, "system" if outcome_key != "fail" else "foe")
+	for e in part.get("effects", []):
+		_effect(e)
 
 
 func _lines(text) -> Array:
@@ -949,8 +967,12 @@ func _effect(e: Array) -> void:
 			if c != 0:
 				_say("%+d Coin." % c, "system")
 		"fatigue":
-			pouch.fatigue += int(e[1])
-			_say("+%d Fatigue." % int(e[1]), "foe")
+			var f0: int = pouch.fatigue
+			pouch.fatigue = maxi(0, pouch.fatigue + int(e[1]))
+			if pouch.fatigue > f0:
+				_say("+%d Fatigue." % (pouch.fatigue - f0), "foe")
+			elif pouch.fatigue < f0:
+				_say("%d Fatigue." % (pouch.fatigue - f0), "system")
 		"wound":
 			var w = state.add_wound(e[1])
 			_say("Wound: %s %s" % [w, TaleState.WOUNDS.get(w, "")], "foe")

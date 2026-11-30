@@ -111,12 +111,9 @@ func best_approach(r) -> int:
 	var best := 0
 	var best_v := -INF
 	for i in r.approaches().size():
-		var o: Dictionary = r.approach_odds(i)
-		var v: float
-		if o.has("tiers"):
-			v = o.tiers[2] + o.tiers[3] + o.tiers[1] * 0.4
-		else:
-			v = o.expected - o.get("catch", 0.0) * 10.0
+		# Chosen before the Hand is drawn, from what the Pouch holds.
+		var o: Dictionary = r.approach_odds(i, 120)
+		var v: float = o.tiers[2] + o.tiers[3] + o.tiers[1] * 0.4
 		if v > best_v:
 			best_v = v
 			best = i

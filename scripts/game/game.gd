@@ -37,6 +37,7 @@ const Settings := preload("res://scripts/game/settings.gd")
 const PreviewPanel := preload("res://scripts/game/preview_panel.gd")
 const Mats := preload("res://scripts/materials.gd")
 const Odds := preload("res://scripts/rules/odds.gd")
+const Manner := preload("res://scripts/rules/manner.gd")
 const Combat := preload("res://scripts/rules/combat.gd")
 const Contest := preload("res://scripts/rules/contest.gd")
 const Bot := preload("res://scripts/rules/bot.gd")
@@ -1302,7 +1303,7 @@ func _show_approaches() -> void:
 	else:
 		info = "Contest"
 	_card_title(o.challenge.get("title", "") if o.has("challenge") else o.contest.get("title", ""), info)
-	card_box.add_child(UI.label("How do you go about it? Your Hand is drawn below.", 13, UI.INK_SOFT, "italic"))
+	card_box.add_child(UI.label("How do you go about it? Your Hand is drawn once you choose.", 13, UI.INK_SOFT, "italic"))
 	var aps: Array = runner.approaches()
 	for i in aps.size():
 		var ap: Dictionary = aps[i]
@@ -1313,23 +1314,30 @@ func _show_approaches() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func(): runner.pick_approach(i))
 		row.add_child(b)
+		# A word for how it suits your Pouch, never a percentage: the Hand isn't drawn yet.
 		var odds: Dictionary = runner.approach_odds(i)
-		if odds.has("tiers"):
-			var bar = UI.OddsBar.new()
-			bar.custom_minimum_size = Vector2(270, 30)
-			bar.set_tiers(odds.tiers, odds.exact)
+		var ri := Manner.read_index(odds.chance)
+		var vb := VBoxContainer.new()
+		vb.custom_minimum_size.x = 270
+		vb.add_theme_constant_override("separation", 0)
+		row.add_child(vb)
+		var head := tr(Manner.READS[ri].label)
+		if o.has("challenge"):
 			var def2: Dictionary = runner.challenge_def(ap)
-			var vb := VBoxContainer.new()
-			vb.add_child(UI.label("%s %d%s" % [Dice.ASPECT_NAMES[ap.aspect], def2.target, tr("  (clock %d)") % def2.danger if def2.get("kind", "") == "trial" else ""], 11, UI.INK_SOFT))
-			vb.add_child(bar)
-			row.add_child(vb)
-		else:
-			var txt := tr("Your best dice: about %d a round\nagainst Resolve %d") % [roundi(odds.expected), odds.resolve]
-			if odds.get("catch", 0.0) > 0.0:
-				txt += tr("\nLoaded dice: %d%% caught") % roundi(odds.catch * 100)
-			var l := UI.label(txt, 12, UI.INK)
-			l.custom_minimum_size.x = 270
-			row.add_child(l)
+			head += "   " + (tr("%s %d") % [Dice.ASPECT_NAMES[ap.aspect], def2.target]) + (tr("  (clock %d)") % def2.danger if def2.get("kind", "") == "trial" else "")
+		elif odds.get("catch", 0.0) > 0.05:
+			head += "   " + tr("loaded dice may be caught")
+		vb.add_child(UI.label(head, 13, Manner.READ_COLORS[ri]))
+		var gift: Dictionary = Manner.gift(ap)
+		var price: Dictionary = Manner.price(ap)
+		var tip := tr(Manner.name_of(ap.aspect))
+		if not gift.is_empty():
+			vb.add_child(UI.label(tr("Win: %s") % tr(gift.label), 11, UI.INK_SOFT))
+		if not price.is_empty():
+			vb.add_child(UI.label(tr("Fail: %s") % tr(price.label), 11, UI.INK_SOFT))
+		elif not tip.is_empty():
+			vb.add_child(UI.label(tr("Fail: nothing more than the fall itself"), 11, UI.INK_SOFT))
+		b.tooltip_text = tip
 
 
 # ===================================================================== throwing
@@ -1750,14 +1758,17 @@ func _render_assign() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	arow.add_child(sp)
-	var best := UI.seal_button("Best", 13, Color("#5a4a3a"))
-	best.tooltip_text = "Place every die where it does the most good."
-	best.pressed.connect(func():
-		assign_arr = runner.suggestion.assign.duplicate()
-		read_mode = runner.suggestion.get("read_mode", "expose")
-		_render_assign())
-	arow.add_child(best)
-	var ok := UI.seal_button("Confirm", 16)
+	# A single goal takes every die, so there is nothing to place: only Fate to spend, or not.
+	var one_goal: bool = a.type in ["challenge", "laststand", "flee"] and a.run.slots.size() == 1
+	if not one_goal:
+		var best := UI.seal_button("Best", 13, Color("#5a4a3a"))
+		best.tooltip_text = "Place every die where it does the most good."
+		best.pressed.connect(func():
+			assign_arr = runner.suggestion.assign.duplicate()
+			read_mode = runner.suggestion.get("read_mode", "expose")
+			_render_assign())
+		arow.add_child(best)
+	var ok := UI.seal_button("Take it" if one_goal else "Confirm", 16)
 	ok.pressed.connect(_confirm)
 	arow.add_child(ok)
 	for i in results.size():

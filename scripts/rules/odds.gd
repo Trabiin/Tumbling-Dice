@@ -87,37 +87,45 @@ static func challenge_odds(run, dice: Array, ctx: Dictionary, hand: Array = [], 
 		combos *= int(d.sides)
 	if final and not has_echo and combos <= EXACT_LIMIT:
 		return _exact(run, dice, ctx)
+	var hand_n: int = pouch.hand_size() if pouch != null else hand.size()
 	for k in samples:
-		var sim = clone(run)
-		var ts := roll(dice, rng)
-		var ev := S.evaluate(ts, ctx)
-		var best := S.best_assignment(ts, ev, sim.slots, sim.progress, sim.is_final(ts.size()))
-		sim.apply(ts, ev, best)
-		if not sim.over and sim.is_met():
-			sim.stop()  # a cautious player takes the Success
-		var spare := hand.filter(func(d): return not dice.has(d))
 		var pool: Array = pouch.draw_pile.duplicate() if pouch != null else []
 		pool.shuffle()
-		var c2 := ctx.duplicate()
-		c2.pity = false
-		while not sim.over:
-			while spare.size() < (pouch.hand_size() if pouch != null else hand.size()) and not pool.is_empty():
-				spare.append(pool.pop_back())
-			if spare.is_empty():
-				spare = dice.duplicate()
-			var p2 := pick(spare, sim.slots, sim.effort, sim)
-			var ts2 := roll(p2, rng)
-			var ev2 := S.evaluate(ts2, c2)
-			var b2 := S.best_assignment(ts2, ev2, sim.slots, sim.progress, sim.is_final(ts2.size()))
-			sim.apply(ts2, ev2, b2)
-			for d in p2:
-				spare.erase(d)
-			if not sim.over and sim.is_met():
-				sim.stop()
-		tiers[sim.tier()] += 1.0
+		var spare := hand.filter(func(d): return not dice.has(d))
+		tiers[_playout(run, dice, ctx, spare, pool, hand_n, rng)] += 1.0
 	for i in 4:
 		tiers[i] /= samples
 	return {"tiers": tiers, "exact": false}
+
+
+## Play one throw of `dice`, then the rest of the challenge by the greedy policy, drawing later
+## Hands from `pool`. Returns the tier reached.
+static func _playout(run, dice: Array, ctx: Dictionary, spare: Array, pool: Array, hand_n: int,
+		rng: RandomNumberGenerator) -> int:
+	var sim = clone(run)
+	var ts := roll(dice, rng)
+	var ev := S.evaluate(ts, ctx)
+	var best := S.best_assignment(ts, ev, sim.slots, sim.progress, sim.is_final(ts.size()))
+	sim.apply(ts, ev, best)
+	if not sim.over and sim.is_met():
+		sim.stop()  # a cautious player takes the Success
+	var c2 := ctx.duplicate()
+	c2.pity = false
+	while not sim.over:
+		while spare.size() < hand_n and not pool.is_empty():
+			spare.append(pool.pop_back())
+		if spare.is_empty():
+			spare = dice.duplicate()
+		var p2 := pick(spare, sim.slots, sim.effort, sim)
+		var ts2 := roll(p2, rng)
+		var ev2 := S.evaluate(ts2, c2)
+		var b2 := S.best_assignment(ts2, ev2, sim.slots, sim.progress, sim.is_final(ts2.size()))
+		sim.apply(ts2, ev2, b2)
+		for d in p2:
+			spare.erase(d)
+		if not sim.over and sim.is_met():
+			sim.stop()
+	return sim.tier()
 
 
 static func _exact(run, dice: Array, ctx: Dictionary) -> Dictionary:
@@ -172,12 +180,95 @@ static func clone(run):
 	return c
 
 
-## Odds for each approach of a challenge, before choosing it: the dice a sensible player would
-## throw from this Hand, played out to the end.
-static func approach_odds(def: Dictionary, aspect: String, hand: Array, ctx: Dictionary, pouch = null, samples := 300) -> Dictionary:
+## Odds for an approach before the Hand is drawn: Hands are dealt at random from what the
+## Pouch would draw (the dice already in hand, topped up from the draw pile), and each is played
+## out to the end by the greedy policy. Shown to the player only as a coarse word (manner.gd).
+static func approach_odds(def: Dictionary, aspect: String, pouch, ctx: Dictionary, samples := 300,
+		rng: RandomNumberGenerator = null) -> Dictionary:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.seed = 5
 	var run = Challenge.create(def, aspect)
-	var dice := pick(hand, run.slots, run.effort, run)
-	return challenge_odds(run, dice, ctx, hand, pouch, samples)
+	var tiers := [0.0, 0.0, 0.0, 0.0]
+	var hand_n: int = pouch.hand_size()
+	for k in samples:
+		var deal := _deal(pouch, hand_n, rng)
+		var dice := pick(deal.hand, run.slots, run.effort, run)
+		if dice.is_empty():
+			tiers[S.FAIL] += 1.0
+			continue
+		var spare: Array = deal.hand.filter(func(d): return not dice.has(d))
+		tiers[_playout(run, dice, ctx, spare, deal.pool, hand_n, rng)] += 1.0
+	for i in 4:
+		tiers[i] /= samples
+	return {"tiers": tiers, "exact": false, "chance": tiers[2] + tiers[3]}
+
+
+## A Hand as the Pouch would deal it now, and what is left to draw after it.
+static func _deal(pouch, hand_n: int, rng: RandomNumberGenerator) -> Dictionary:
+	var hand: Array = pouch.hand.duplicate()
+	var pool: Array = pouch.draw_pile.duplicate()
+	_shuffle(pool, rng)
+	if pool.size() < hand_n - hand.size():
+		var more: Array = pouch.discard.duplicate()
+		_shuffle(more, rng)
+		pool = more + pool
+	while hand.size() < hand_n and not pool.is_empty():
+		hand.append(pool.pop_back())
+	return {"hand": hand, "pool": pool}
+
+
+static func _shuffle(arr: Array, rng: RandomNumberGenerator) -> void:
+	for i in range(arr.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var t = arr[i]
+		arr[i] = arr[j]
+		arr[j] = t
+
+
+## A contest approach before the Hand is drawn: whole contests played out by the greedy policy
+## with Hands dealt at random from the Pouch.
+static func contest_approach(contest, pouch, samples := 200, rng: RandomNumberGenerator = null) -> Dictionary:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.seed = 5
+	var hand_n: int = pouch.hand_size()
+	var tiers := [0.0, 0.0, 0.0, 0.0]
+	var e := 0.0
+	var caught := 0.0
+	var Contest = load("res://scripts/rules/contest.gd")
+	for k in samples:
+		var deal := _deal(pouch, hand_n, rng)
+		var hand: Array = deal.hand
+		var pool: Array = deal.pool
+		var sim = Contest.create(contest.opponent, contest.aspect)
+		sim.resolve_start = contest.resolve_start
+		sim.resolve = contest.resolve
+		while not sim.over:
+			var vals: Array = []
+			for d in sim.begin_round():
+				vals.append(rng.randi_range(1, int(d.sides)))
+			sim.set_opponent_throw(vals)
+			while hand.size() < hand_n and not pool.is_empty():
+				hand.append(pool.pop_back())
+			var dice := pick(hand, [{"aspect": sim.aspect}], sim.effort)
+			if dice.is_empty():
+				break
+			if sim.round_no == 1:
+				for d in dice:
+					e += expected_in(d, sim.aspect)
+				caught += sim.catch_odds(dice)
+			var ts := roll(dice, rng)
+			var ev := S.evaluate(ts, {"kind": "contest"})
+			var b: Dictionary = sim.best_assignment(ts, ev)
+			sim.resolve_round(ts, ev, b.assign, b.pair_pick, rng)
+			for d in dice:
+				hand.erase(d)
+		tiers[sim.tier()] += 1.0
+	for i in 4:
+		tiers[i] /= samples
+	return {"tiers": tiers, "expected": e / samples, "resolve": contest.resolve, "catch": caught / samples,
+		"chance": tiers[2] + tiers[3]}
 
 
 # ------------------------------------------------------------------ contests and combat

@@ -8,6 +8,7 @@ extends RefCounted
 ##   p.take_text() -> new narration;  p.choices() -> [{key, label}];  p.choose(key)
 ##   p.command("goto chamber"), p.command("flag climax=freed"), p.command("reload") ...
 
+const Manner := preload("res://scripts/rules/manner.gd")
 const Runner := preload("res://scripts/rules/tale_runner.gd")
 const Campaign := preload("res://scripts/rules/campaign.gd")
 const Bot := preload("res://scripts/rules/bot.gd")
@@ -142,7 +143,11 @@ func choices() -> Array:
 		"approach":
 			var aps: Array = runner.approaches()
 			for i in aps.size():
-				out.append({"key": str(i + 1), "label": "[%s] %s" % [aps[i].aspect.capitalize(), aps[i].text]})
+				var lbl := "[%s] %s" % [aps[i].aspect.capitalize(), aps[i].text]
+				var g: Dictionary = Manner.gift(aps[i])
+				var p: Dictionary = Manner.price(aps[i])
+				lbl += "  (win: %s; fail: %s)" % [g.get("label", "nothing more"), p.get("label", "nothing more")]
+				out.append({"key": str(i + 1), "label": lbl})
 		"defy":
 			out.append({"key": "y", "label": "Defy the Fail (3 Fate): make it Mixed"})
 			out.append({"key": "n", "label": "Take the Fail"})

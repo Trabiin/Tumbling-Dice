@@ -4,47 +4,43 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
-#: scripts/game/game.gd:1704
+#: scripts/game/game.gd:1712
 msgid "\nFull value for %s dice, half for others."
 msgstr ""
 
-#: scripts/game/game.gd:1329
-msgid "\nLoaded dice: %d%% caught"
-msgstr ""
-
-#: scripts/game/game.gd:1675
+#: scripts/game/game.gd:1683
 msgid "\nThis face: %s"
 msgstr ""
 
-#: scripts/game/game.gd:383
+#: scripts/game/game.gd:384
 msgid "   (%d notch%s)"
 msgstr ""
 
-#: scripts/game/game.gd:1994
+#: scripts/game/game.gd:2005
 msgid "   weight %d / %d"
 msgstr ""
 
-#: scripts/game/game.gd:1323
+#: scripts/game/game.gd:1327
 msgid "  (clock %d)"
 msgstr ""
 
-#: scripts/game/game.gd:1803
+#: scripts/game/game.gd:1814
 msgid " (fire %d)"
 msgstr ""
 
-#: scripts/game/game.gd:1029
+#: scripts/game/game.gd:1030
 msgid " (system)"
 msgstr ""
 
-#: scripts/game/game.gd:1455
+#: scripts/game/game.gd:1463
 msgid " Chance she spots your loaded die: %d%%."
 msgstr ""
 
-#: scripts/game/game.gd:2129
+#: scripts/game/game.gd:2140
 msgid "%d challenges, %d throws.   %s"
 msgstr ""
 
-#: scripts/game/game.gd:591
+#: scripts/game/game.gd:592
 msgid "%d fps · %s · %d draws"
 msgstr ""
 
@@ -52,11 +48,11 @@ msgstr ""
 msgid "%d nights go by"
 msgstr ""
 
-#: scripts/game/game.gd:1931
+#: scripts/game/game.gd:1942
 msgid "%d of %d   (Mixed from %d, Triumph at %d)"
 msgstr ""
 
-#: scripts/game/game.gd:1376
+#: scripts/game/game.gd:1384
 msgid "%s  (Resolve %d)"
 msgstr ""
 
@@ -72,15 +68,15 @@ msgstr ""
 msgid "%s, beaten"
 msgstr ""
 
-#: scripts/game/game.gd:328
+#: scripts/game/game.gd:329
 msgid "%s.   Tales told: %d.   Renown: %d.   Coin: %d."
 msgstr ""
 
-#: scripts/game/game.gd:1655
+#: scripts/game/game.gd:1663
 msgid "%s: Resolve %d, %s"
 msgstr ""
 
-#: scripts/game/game.gd:1656
+#: scripts/game/game.gd:1664
 msgid "%s: Resolve %d, pushing %d"
 msgstr ""
 
@@ -88,7 +84,7 @@ msgstr ""
 msgid "%s: faces %s"
 msgstr ""
 
-#: scripts/rules/preview.gd:138
+#: scripts/rules/preview.gd:139
 msgid "(hidden, needs %s) %s"
 msgstr ""
 
@@ -96,15 +92,15 @@ msgstr ""
 msgid ", %d to the next"
 msgstr ""
 
-#: scripts/game/game.gd:1814
+#: scripts/game/game.gd:1825
 msgid ". You take %d."
 msgstr ""
 
-#: scripts/game/game.gd:1278
+#: scripts/game/game.gd:1279
 msgid "A Fail"
 msgstr ""
 
-#: scripts/game/game.gd:1417
+#: scripts/game/game.gd:1425
 msgid "A Grace Test against its speed (%d). Escaping routes the tale differently."
 msgstr ""
 
@@ -136,6 +132,10 @@ msgstr ""
 msgid "A slug of soft lead. Brannoc can sink it behind a face."
 msgstr ""
 
+#: scripts/rules/manner.gd:48
+msgid "A stretch"
+msgstr ""
+
 #: scripts/rules/forge.gd:38
 msgid "A strip of a warrior's oath-cord. It can rebind a die to Might."
 msgstr ""
@@ -152,7 +152,7 @@ msgstr ""
 msgid "Abbess's Rosary d12"
 msgstr ""
 
-#: scripts/game/game.gd:1205
+#: scripts/game/game.gd:1206
 msgid "Act %d"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgstr ""
 msgid "Axe"
 msgstr ""
 
-#: scripts/game/game.gd:1061
+#: scripts/game/game.gd:1062
 msgid "Back"
 msgstr ""
 
@@ -216,7 +216,7 @@ msgstr ""
 msgid "Back to the room"
 msgstr ""
 
-#: scripts/game/game.gd:2092 scripts/game/game.gd:2140
+#: scripts/game/game.gd:2103 scripts/game/game.gd:2151
 msgid "Back to the tavern"
 msgstr ""
 
@@ -228,11 +228,11 @@ msgstr ""
 msgid "Bark"
 msgstr ""
 
-#: scripts/game/game.gd:944
+#: scripts/game/game.gd:945
 msgid "Begin the tale again from the start"
 msgstr ""
 
-#: scripts/game/game.gd:935
+#: scripts/game/game.gd:936
 msgid "Begin: The Stranger's Throw"
 msgstr ""
 
@@ -256,7 +256,7 @@ msgstr ""
 msgid "Bellows"
 msgstr ""
 
-#: scripts/game/game.gd:1753
+#: scripts/game/game.gd:1764
 msgid "Best"
 msgstr ""
 
@@ -316,7 +316,7 @@ msgstr ""
 msgid "Break them %d%%, Nerve lost %.1f"
 msgstr ""
 
-#: scripts/game/game.gd:1453
+#: scripts/game/game.gd:1461
 msgid "Break them this round: %d%%. Nerve lost: about %.1f."
 msgstr ""
 
@@ -328,8 +328,28 @@ msgstr ""
 msgid "Buckler"
 msgstr ""
 
-#: scripts/game/game.gd:1733
+#: scripts/game/game.gd:1741
 msgid "Bump table"
+msgstr ""
+
+#: scripts/rules/manner.gd:17
+msgid "By force"
+msgstr ""
+
+#: scripts/rules/manner.gd:27
+msgid "By knowing"
+msgstr ""
+
+#: scripts/rules/manner.gd:37
+msgid "By patience"
+msgstr ""
+
+#: scripts/rules/manner.gd:32
+msgid "By skill"
+msgstr ""
+
+#: scripts/rules/manner.gd:22
+msgid "By wits"
 msgstr ""
 
 #: scripts/tale/practice.gd:48
@@ -352,11 +372,11 @@ msgstr ""
 msgid "Carve it %s (%d Coin)"
 msgstr ""
 
-#: scripts/rules/preview.gd:166
+#: scripts/rules/preview.gd:171
 msgid "Caught with a loaded die"
 msgstr ""
 
-#: scripts/game/game.gd:924 scripts/game/game.gd:2085
+#: scripts/game/game.gd:925 scripts/game/game.gd:2096
 msgid "Chronicle: "
 msgstr ""
 
@@ -372,7 +392,7 @@ msgstr ""
 msgid "Claret"
 msgstr ""
 
-#: scripts/game/game.gd:1379
+#: scripts/game/game.gd:1387
 msgid "Clarity (Elven Jade): next round it throws %s."
 msgstr ""
 
@@ -380,15 +400,15 @@ msgstr ""
 msgid "Clarity: while it is in your Hand you see the odds of a foe's next throw."
 msgstr ""
 
-#: scripts/game/game.gd:1960
+#: scripts/game/game.gd:1971
 msgid "Click a die on the shelf to pack it; click a packed die to put it back. The Pouch is your deck for the whole tale; the Saddlebag waits at the Waystone, where you may swap up to 2 dice."
 msgstr ""
 
-#: scripts/game/game.gd:1037
+#: scripts/game/game.gd:1038
 msgid "Click an action, then press the key or controller button for it. A key replaces its keys, a button its buttons. Escape cancels. On a controller, the left stick and d-pad move between choices, A chooses, and a flick of the right stick throws the dice."
 msgstr ""
 
-#: scripts/game/game.gd:969
+#: scripts/game/game.gd:970
 msgid "Click choices and dice, or use a controller. Space throws, Enter continues, F toggles fast dice, hold Z to look closer. Hover a die to read it."
 msgstr ""
 
@@ -396,7 +416,7 @@ msgstr ""
 msgid "Cloak"
 msgstr ""
 
-#: scripts/game/game.gd:314
+#: scripts/game/game.gd:315
 msgid "Close"
 msgstr ""
 
@@ -404,11 +424,11 @@ msgstr ""
 msgid "Club"
 msgstr ""
 
-#: scripts/game/game.gd:1542
+#: scripts/game/game.gd:1550
 msgid "Cocked: %s"
 msgstr ""
 
-#: scripts/game/game.gd:798 scripts/game/game.gd:806
+#: scripts/game/game.gd:799 scripts/game/game.gd:807
 msgid "Coin %d"
 msgstr ""
 
@@ -424,19 +444,15 @@ msgstr ""
 msgid "Command (type help)"
 msgstr ""
 
-#: scripts/game/game.gd:1760
-msgid "Confirm"
-msgstr ""
-
-#: scripts/game/game.gd:1223 scripts/rules/preview.gd:154
+#: scripts/game/game.gd:1224 scripts/rules/preview.gd:159
 msgid "Continue"
 msgstr ""
 
-#: scripts/game/game.gd:928 scripts/game/tavern_hub.gd:124
+#: scripts/game/game.gd:929 scripts/game/tavern_hub.gd:124
 msgid "Continue the tale: %s"
 msgstr ""
 
-#: scripts/game/game.gd:1036
+#: scripts/game/game.gd:1037
 msgid "Controls"
 msgstr ""
 
@@ -464,27 +480,27 @@ msgstr ""
 msgid "Cut-Badge d6"
 msgstr ""
 
-#: scripts/game/game.gd:1362
+#: scripts/game/game.gd:1370
 msgid "Danger %d of %d: %s"
 msgstr ""
 
-#: scripts/game/game.gd:1284
+#: scripts/game/game.gd:1285
 msgid "Defy (%d Fate)"
 msgstr ""
 
-#: scripts/rules/preview.gd:147
+#: scripts/rules/preview.gd:152
 msgid "Defy the Fail (3 Fate): make it Mixed"
 msgstr ""
 
-#: scripts/game/game.gd:2074
+#: scripts/game/game.gd:2085
 msgid "Dice you came home with"
 msgstr ""
 
-#: scripts/game/game.gd:1667
+#: scripts/game/game.gd:1675
 msgid "Dice:"
 msgstr ""
 
-#: scripts/game/game.gd:1263
+#: scripts/game/game.gd:1264
 msgid "Done, with tries to spare"
 msgstr ""
 
@@ -572,11 +588,11 @@ msgstr ""
 msgid "Ember: its highest face sets a foe Burning (2 damage a round for 3 rounds)."
 msgstr ""
 
-#: scripts/game/game.gd:2069
+#: scripts/game/game.gd:2080
 msgid "Ending: %s"
 msgstr ""
 
-#: scripts/game/game.gd:2070
+#: scripts/game/game.gd:2081
 msgid "Endings found in %s: %d of %d   ·   Renown %d   ·   Coin %d"
 msgstr ""
 
@@ -592,7 +608,7 @@ msgstr ""
 msgid "Every knife Mother Kettle owns, and Mother Kettle behind them with a crossbow, looking sorry about it."
 msgstr ""
 
-#: scripts/game/game.gd:1264
+#: scripts/game/game.gd:1265
 msgid "Every slot is met: that is a Success. Throw again for a Triumph (6 over in total), or take it. Pushing costs dice from your Pouch."
 msgstr ""
 
@@ -608,8 +624,16 @@ msgstr ""
 msgid "Faces: "
 msgstr ""
 
-#: scripts/rules/preview.gd:160
+#: scripts/rules/preview.gd:165
 msgid "Fail"
+msgstr ""
+
+#: scripts/game/game.gd:1337
+msgid "Fail: %s"
+msgstr ""
+
+#: scripts/game/game.gd:1339
+msgid "Fail: nothing more than the fall itself"
 msgstr ""
 
 #: scripts/rules/mood.gd:13
@@ -620,23 +644,27 @@ msgstr ""
 msgid "Fair Folk's d6"
 msgstr ""
 
+#: scripts/rules/manner.gd:47
+msgid "Fair chance"
+msgstr ""
+
 #: scripts/rules/foes.gd:43 scripts/rules/foes.gd:152 scripts/rules/foes.gd:152
 msgid "Fang"
 msgstr ""
 
-#: scripts/game/game.gd:660 scripts/game/game.gd:1023
+#: scripts/game/game.gd:661 scripts/game/game.gd:1024
 msgid "Fast dice"
 msgstr ""
 
-#: scripts/game/game.gd:633
+#: scripts/game/game.gd:634
 msgid "Fate"
 msgstr ""
 
-#: scripts/game/game.gd:1715
+#: scripts/game/game.gd:1723
 msgid "Fate %d:"
 msgstr ""
 
-#: scripts/game/game.gd:808
+#: scripts/game/game.gd:809
 msgid "Fatigue %d"
 msgstr ""
 
@@ -652,7 +680,7 @@ msgstr ""
 msgid "Finish it %d%%, deal %.1f, take %.1f"
 msgstr ""
 
-#: scripts/game/game.gd:1459
+#: scripts/game/game.gd:1467
 msgid "Finish it this round: %d%%. Damage dealt about %.1f, taken about %.1f (of %d coming)."
 msgstr ""
 
@@ -672,7 +700,7 @@ msgstr ""
 msgid "Five men in what is left of the Greyfell livery, with the badges cut off. They were soldiers once. They remember how."
 msgstr ""
 
-#: scripts/game/game.gd:1416
+#: scripts/game/game.gd:1424
 msgid "Flee"
 msgstr ""
 
@@ -680,7 +708,7 @@ msgstr ""
 msgid "For the tales above all: Grit doubled, and a Fail can always be Defied into a Mixed for free. The dice and odds stay honest."
 msgstr ""
 
-#: scripts/game/game.gd:1010
+#: scripts/game/game.gd:1011
 msgid "Frame rate"
 msgstr ""
 
@@ -712,7 +740,7 @@ msgstr ""
 msgid "Glint: when it lands even it counts in full in any slot."
 msgstr ""
 
-#: scripts/game/game.gd:1005
+#: scripts/game/game.gd:1006
 msgid "Graphics"
 msgstr ""
 
@@ -748,15 +776,15 @@ msgstr ""
 msgid "Grief"
 msgstr ""
 
-#: scripts/game/game.gd:801
+#: scripts/game/game.gd:802
 msgid "Grit %d/%d"
 msgstr ""
 
-#: scripts/game/game.gd:794
+#: scripts/game/game.gd:795
 msgid "Grit -"
 msgstr ""
 
-#: scripts/game/game.gd:615
+#: scripts/game/game.gd:616
 msgid "Grit 20/20"
 msgstr ""
 
@@ -776,7 +804,7 @@ msgstr ""
 msgid "Hammer"
 msgstr ""
 
-#: scripts/game/game.gd:706
+#: scripts/game/game.gd:707
 msgid "Hand"
 msgstr ""
 
@@ -796,7 +824,7 @@ msgstr ""
 msgid "Heartwood"
 msgstr ""
 
-#: scripts/game/game.gd:1010
+#: scripts/game/game.gd:1011
 msgid "Hidden"
 msgstr ""
 
@@ -844,15 +872,15 @@ msgstr ""
 msgid "Hounds"
 msgstr ""
 
-#: scripts/game/game.gd:1971
+#: scripts/game/game.gd:1982
 msgid "Hover a die to read it."
 msgstr ""
 
-#: scripts/game/game.gd:1305
-msgid "How do you go about it? Your Hand is drawn below."
+#: scripts/game/game.gd:1306
+msgid "How do you go about it? Your Hand is drawn once you choose."
 msgstr ""
 
-#: scripts/game/game.gd:1014
+#: scripts/game/game.gd:1015
 msgid "How fast the Teller's lines are written out. Click the parchment to show a line at once."
 msgstr ""
 
@@ -868,7 +896,7 @@ msgstr ""
 msgid "Inscribe %s (%d Coin + shard)"
 msgstr ""
 
-#: scripts/game/game.gd:939
+#: scripts/game/game.gd:940
 msgid "Into the tavern"
 msgstr ""
 
@@ -884,7 +912,7 @@ msgstr ""
 msgid "It hums when the lake is near."
 msgstr ""
 
-#: scripts/game/game.gd:1377
+#: scripts/game/game.gd:1385
 msgid "It throws: %s."
 msgstr ""
 
@@ -896,7 +924,7 @@ msgstr ""
 msgid "Jump to"
 msgstr ""
 
-#: scripts/rules/preview.gd:141
+#: scripts/rules/preview.gd:142
 msgid "Keep your dice"
 msgstr ""
 
@@ -924,7 +952,7 @@ msgstr ""
 msgid "Lance"
 msgstr ""
 
-#: scripts/game/game.gd:1029
+#: scripts/game/game.gd:1030
 msgid "Language"
 msgstr ""
 
@@ -944,7 +972,7 @@ msgstr ""
 msgid "Let a night pass. Tales that are waiting may not wait for ever."
 msgstr ""
 
-#: scripts/game/game.gd:1287
+#: scripts/game/game.gd:1288
 msgid "Let it stand"
 msgstr ""
 
@@ -964,15 +992,19 @@ msgstr ""
 msgid "Loaded d6"
 msgstr ""
 
+#: scripts/rules/manner.gd:49
+msgid "Long shot"
+msgstr ""
+
 #: scripts/rules/foes.gd:138
 msgid "Lord Marshal Harrow, who would be king, in black plate with a gold circlet welded to the helm. He fights like a man who has never once doubted he was right."
 msgstr ""
 
-#: scripts/game/game.gd:2083
+#: scripts/game/game.gd:2094
 msgid "Lost: "
 msgstr ""
 
-#: scripts/game/game.gd:1006
+#: scripts/game/game.gd:1007
 msgid "Low suits tablets and Chromebooks; High is the full look."
 msgstr ""
 
@@ -992,7 +1024,7 @@ msgstr ""
 msgid "Magistrate's Seal d10"
 msgstr ""
 
-#: scripts/game/game.gd:1016
+#: scripts/game/game.gd:1017
 msgid "Makes every panel and its text larger."
 msgstr ""
 
@@ -1040,11 +1072,11 @@ msgstr ""
 msgid "Mist"
 msgstr ""
 
-#: scripts/rules/preview.gd:162
+#: scripts/rules/preview.gd:167
 msgid "Mixed"
 msgstr ""
 
-#: scripts/game/game.gd:1252
+#: scripts/game/game.gd:1253
 msgid "Mixed: choose the price"
 msgstr ""
 
@@ -1084,7 +1116,7 @@ msgstr ""
 msgid "Mother Ysolde, forty years under the lake, her habit drifting like weed."
 msgstr ""
 
-#: scripts/game/game.gd:2017
+#: scripts/game/game.gd:2028
 msgid "No room for the %s: the Pouch holds weight %d and the Saddlebag %d."
 msgstr ""
 
@@ -1092,7 +1124,7 @@ msgstr ""
 msgid "No rune shards to inscribe with. Melting a rune die gives its shards."
 msgstr ""
 
-#: scripts/game/game.gd:948
+#: scripts/game/game.gd:949
 msgid "No story, no stakes: twenty challenges to learn the dice. Your choices are logged for playtesting."
 msgstr ""
 
@@ -1100,11 +1132,11 @@ msgstr ""
 msgid "Now: %s. %s"
 msgstr ""
 
-#: scripts/game/game.gd:1723
+#: scripts/game/game.gd:1731
 msgid "Nudge +1"
 msgstr ""
 
-#: scripts/game/game.gd:1718
+#: scripts/game/game.gd:1726
 msgid "Nudge -1"
 msgstr ""
 
@@ -1140,7 +1172,7 @@ msgstr ""
 msgid "Odile, keeper of the Drowned Lamb"
 msgstr ""
 
-#: scripts/game/game.gd:1020 scripts/game/game.gd:1023
+#: scripts/game/game.gd:1021 scripts/game/game.gd:1024
 msgid "Off"
 msgstr ""
 
@@ -1156,19 +1188,19 @@ msgstr ""
 msgid "Old Mint d12"
 msgstr ""
 
-#: scripts/game/game.gd:1245
+#: scripts/game/game.gd:1246
 msgid "On second thought, no wager"
 msgstr ""
 
-#: scripts/game/game.gd:1740
+#: scripts/game/game.gd:1748
 msgid "Once in the climax: re-throw every die showing 1."
 msgstr ""
 
-#: scripts/game/game.gd:989
+#: scripts/game/game.gd:990
 msgid "Options"
 msgstr ""
 
-#: scripts/game/game.gd:966
+#: scripts/game/game.gd:967
 msgid "Options: graphics, text, motion, controls, language"
 msgstr ""
 
@@ -1192,7 +1224,7 @@ msgstr ""
 msgid "Pack"
 msgstr ""
 
-#: scripts/game/game.gd:1959
+#: scripts/game/game.gd:1970
 msgid "Packing the Pouch"
 msgstr ""
 
@@ -1232,7 +1264,7 @@ msgstr ""
 msgid "Pitch"
 msgstr ""
 
-#: scripts/game/game.gd:1754
+#: scripts/game/game.gd:1765
 msgid "Place every die where it does the most good."
 msgstr ""
 
@@ -1240,11 +1272,11 @@ msgstr ""
 msgid "Plain oak. Cheap, honest, light."
 msgstr ""
 
-#: scripts/game/game.gd:963
+#: scripts/game/game.gd:964
 msgid "Play a tale as text with no dice: pick any outcome, jump to scenes, reload after editing the .tale file."
 msgstr ""
 
-#: scripts/game/game.gd:832
+#: scripts/game/game.gd:833
 msgid "Pouch %d\nDiscard %d\nHand size %d"
 msgstr ""
 
@@ -1252,11 +1284,11 @@ msgstr ""
 msgid "Power"
 msgstr ""
 
-#: scripts/game/game.gd:2124
+#: scripts/game/game.gd:2135
 msgid "Practice done"
 msgstr ""
 
-#: scripts/game/game.gd:947
+#: scripts/game/game.gd:948
 msgid "Practice table: 20 challenges"
 msgstr ""
 
@@ -1264,11 +1296,11 @@ msgstr ""
 msgid "Press"
 msgstr ""
 
-#: scripts/game/game.gd:1798
+#: scripts/game/game.gd:1809
 msgid "Press %d against Resolve %d. Hold %d against their %d: you lose %d Nerve."
 msgstr ""
 
-#: scripts/game/game.gd:1047
+#: scripts/game/game.gd:1048
 msgid "Press a key or button..."
 msgstr ""
 
@@ -1288,8 +1320,12 @@ msgstr ""
 msgid "Purser Quill"
 msgstr ""
 
-#: scripts/game/game.gd:1271
+#: scripts/game/game.gd:1272
 msgid "Push for a Triumph"
+msgstr ""
+
+#: scripts/rules/manner.gd:33
+msgid "Quick and clean (+1 Grit, shake off 1 Fatigue)"
 msgstr ""
 
 #: scripts/rules/foes.gd:168 scripts/rules/foes.gd:168
@@ -1300,11 +1336,11 @@ msgstr ""
 msgid "Raven"
 msgstr ""
 
-#: scripts/game/game.gd:1735
+#: scripts/game/game.gd:1743
 msgid "Re-throw every die showing its lowest face (2 Fate)."
 msgstr ""
 
-#: scripts/game/game.gd:1744
+#: scripts/game/game.gd:1752
 msgid "Read: %s"
 msgstr ""
 
@@ -1312,7 +1348,7 @@ msgstr ""
 msgid "Rebind to %s (%d Coin + binding)"
 msgstr ""
 
-#: scripts/game/game.gd:1020
+#: scripts/game/game.gd:1021
 msgid "Reduced motion"
 msgstr ""
 
@@ -1328,11 +1364,11 @@ msgstr ""
 msgid "Renown %d (Pouch weight %d%s)"
 msgstr ""
 
-#: scripts/game/game.gd:1728
+#: scripts/game/game.gd:1736
 msgid "Reroll"
 msgstr ""
 
-#: scripts/game/game.gd:1056
+#: scripts/game/game.gd:1057
 msgid "Reset controls"
 msgstr ""
 
@@ -1340,7 +1376,7 @@ msgstr ""
 msgid "Riverfolk Oar d6"
 msgstr ""
 
-#: scripts/rules/preview.gd:167
+#: scripts/rules/preview.gd:172
 msgid "Roll the dice for real (the bot throws)"
 msgstr ""
 
@@ -1352,11 +1388,11 @@ msgstr ""
 msgid "Roots"
 msgstr ""
 
-#: scripts/game/game.gd:1373
+#: scripts/game/game.gd:1381
 msgid "Round %d"
 msgstr ""
 
-#: scripts/game/game.gd:1369
+#: scripts/game/game.gd:1377
 msgid "Round %d of %d"
 msgstr ""
 
@@ -1372,7 +1408,7 @@ msgstr ""
 msgid "Saltreach Silver d6"
 msgstr ""
 
-#: scripts/game/game.gd:929
+#: scripts/game/game.gd:930
 msgid "Saved %s."
 msgstr ""
 
@@ -1396,11 +1432,11 @@ msgstr ""
 msgid "Sergeant Brask"
 msgstr ""
 
-#: scripts/game/game.gd:1977
+#: scripts/game/game.gd:1988
 msgid "Set out"
 msgstr ""
 
-#: scripts/game/game.gd:2364
+#: scripts/game/game.gd:2375
 msgid "Shake them... and let go. Flick to throw hard. Right-click to put them back."
 msgstr ""
 
@@ -1412,7 +1448,7 @@ msgstr ""
 msgid "Shield"
 msgstr ""
 
-#: scripts/game/game.gd:1010
+#: scripts/game/game.gd:1011
 msgid "Shown"
 msgstr ""
 
@@ -1444,16 +1480,20 @@ msgstr ""
 msgid "Six men in the Duke's blue with boathooks and lanterns, and a sergeant who has been waiting all evening for this."
 msgstr ""
 
-#: scripts/game/game.gd:1024
+#: scripts/game/game.gd:1025
 msgid "Skip the physics and show results at once. The odds are identical."
 msgstr ""
 
-#: scripts/game/game.gd:666
+#: scripts/game/game.gd:667
 msgid "Skip the physics and show results at once. The odds are identical: results come from each die's measured faces."
 msgstr ""
 
 #: scripts/rules/dice.gd:220
 msgid "Smuggler's Hook d6"
+msgstr ""
+
+#: scripts/rules/manner.gd:23
+msgid "Something sticks to your fingers (+3 Coin)"
 msgstr ""
 
 #: scripts/rules/mood.gd:16
@@ -1476,7 +1516,7 @@ msgstr ""
 msgid "Staff"
 msgstr ""
 
-#: scripts/game/game.gd:1236 scripts/rules/preview.gd:140
+#: scripts/game/game.gd:1237 scripts/rules/preview.gd:141
 msgid "Stake a die"
 msgstr ""
 
@@ -1484,11 +1524,11 @@ msgstr ""
 msgid "Stand"
 msgstr ""
 
-#: scripts/game/game.gd:359
+#: scripts/game/game.gd:360
 msgid "Standing"
 msgstr ""
 
-#: scripts/game/game.gd:952
+#: scripts/game/game.gd:953
 msgid "Start a new campaign"
 msgstr ""
 
@@ -1496,7 +1536,11 @@ msgstr ""
 msgid "Steadfast: never cocks, and the tray's quakes cannot move it."
 msgstr ""
 
-#: scripts/game/game.gd:1021
+#: scripts/rules/manner.gd:38
+msgid "Steady as a stone (+1 Grit)"
+msgstr ""
+
+#: scripts/game/game.gd:1022
 msgid "Stills the camera's slow sway, makes camera moves and banners instant. The dice still tumble: turn on Fast dice to skip that too."
 msgstr ""
 
@@ -1516,7 +1560,7 @@ msgstr ""
 msgid "Stranger's Willow d8"
 msgstr ""
 
-#: scripts/rules/preview.gd:163
+#: scripts/rules/preview.gd:168
 msgid "Success"
 msgstr ""
 
@@ -1532,7 +1576,7 @@ msgstr ""
 msgid "Suspicion"
 msgstr ""
 
-#: scripts/game/game.gd:1963
+#: scripts/game/game.gd:1974
 msgid "Swaps left: %d. Click a die to move it between Pouch and Saddlebag. Cursed dice cannot leave the Pouch."
 msgstr ""
 
@@ -1544,19 +1588,23 @@ msgstr ""
 msgid "Table felts"
 msgstr ""
 
-#: scripts/game/game.gd:1550
+#: scripts/game/game.gd:1558
 msgid "Take %d (%s)"
+msgstr ""
+
+#: scripts/game/game.gd:1771
+msgid "Take it"
 msgstr ""
 
 #: scripts/tale/practice.gd:75
 msgid "Take it on."
 msgstr ""
 
-#: scripts/rules/preview.gd:148
+#: scripts/rules/preview.gd:153
 msgid "Take the Fail"
 msgstr ""
 
-#: scripts/game/game.gd:1268
+#: scripts/game/game.gd:1269
 msgid "Take the Success"
 msgstr ""
 
@@ -1564,23 +1612,27 @@ msgstr ""
 msgid "Tale preview"
 msgstr ""
 
-#: scripts/game/game.gd:962
+#: scripts/game/game.gd:963
 msgid "Tale preview (text, for writers)"
 msgstr ""
 
-#: scripts/game/game.gd:911
+#: scripts/game/game.gd:912
 msgid "Tales of the Tumbling Dice"
+msgstr ""
+
+#: scripts/rules/manner.gd:24
+msgid "Talking your way out costs you (lose 3 Coin)"
 msgstr ""
 
 #: scripts/rules/mood.gd:24
 msgid "Tavern teal"
 msgstr ""
 
-#: scripts/rules/preview.gd:156
+#: scripts/rules/preview.gd:161
 msgid "Tell it again from the start"
 msgstr ""
 
-#: scripts/game/game.gd:1301
+#: scripts/game/game.gd:1302
 msgid "Test, %d tr%s"
 msgstr ""
 
@@ -1588,15 +1640,15 @@ msgstr ""
 msgid "Testy"
 msgstr ""
 
-#: scripts/game/game.gd:1016
+#: scripts/game/game.gd:1017
 msgid "Text size"
 msgstr ""
 
-#: scripts/game/game.gd:1013
+#: scripts/game/game.gd:1014
 msgid "Text speed"
 msgstr ""
 
-#: scripts/game/game.gd:2021
+#: scripts/game/game.gd:2032
 msgid "The %s is cursed. It will not leave your Pouch."
 msgstr ""
 
@@ -1604,7 +1656,7 @@ msgstr ""
 msgid "The Assayer"
 msgstr ""
 
-#: scripts/game/game.gd:311 scripts/game/game.gd:958 scripts/game/tavern_hub.gd:168
+#: scripts/game/game.gd:312 scripts/game/game.gd:959 scripts/game/tavern_hub.gd:168
 msgid "The Chronicle"
 msgstr ""
 
@@ -1680,7 +1732,7 @@ msgstr ""
 msgid "The Steward of Seawatch House"
 msgstr ""
 
-#: scripts/game/game.gd:656
+#: scripts/game/game.gd:657
 msgid "The Teller"
 msgstr ""
 
@@ -1688,7 +1740,7 @@ msgstr ""
 msgid "The Teller tells it as it is."
 msgstr ""
 
-#: scripts/game/game.gd:2088
+#: scripts/game/game.gd:2099
 msgid "The Teller will remember you as the %s traveller."
 msgstr ""
 
@@ -1696,7 +1748,7 @@ msgstr ""
 msgid "The Tide Guard"
 msgstr ""
 
-#: scripts/game/game.gd:1962
+#: scripts/game/game.gd:1973
 msgid "The Waystone"
 msgstr ""
 
@@ -1716,7 +1768,7 @@ msgstr ""
 msgid "The autumn rains come, and the lake rises. A woman from Marrowmere sits by the fire tonight with nothing but the coat she ran in. She looks at your Pouch, where the Bellmetal hums, and then away."
 msgstr ""
 
-#: scripts/game/game.gd:1477
+#: scripts/game/game.gd:1485
 msgid "The dice tumble..."
 msgstr ""
 
@@ -1728,11 +1780,11 @@ msgstr ""
 msgid "The first snow. By morning the mountain road is shut, and it will stay shut until spring. The tavern fills with people who meant to be somewhere else."
 msgstr ""
 
-#: scripts/game/game.gd:936
+#: scripts/game/game.gd:937
 msgid "The first tale: a storm night, a stranger's borrowed dice, and a girl lost on the moor. It teaches every kind of throw."
 msgstr ""
 
-#: scripts/game/game.gd:2136
+#: scripts/game/game.gd:2147
 msgid "The full log is saved at %s"
 msgstr ""
 
@@ -1748,6 +1800,10 @@ msgstr ""
 msgid "The hearth: the Teller's Mood"
 msgstr ""
 
+#: scripts/rules/manner.gd:29
+msgid "The hours slip away (1 Fatigue)"
+msgstr ""
+
 #: scripts/rules/foes.gd:179
 msgid "The old Mint's keeper: a man of gilded brass and clockwork, three hundred years at his scales, weighing everything that comes into the vault, including you."
 msgstr ""
@@ -1756,7 +1812,7 @@ msgstr ""
 msgid "The oldest willows in the Wood, with faces of bark and eyes of knots, and arms like whips."
 msgstr ""
 
-#: scripts/game/game.gd:940
+#: scripts/game/game.gd:941
 msgid "The patrons' tables, Hollis's shelf with your dice, old Brannoc the Dicewright, and Sister Maud's corner."
 msgstr ""
 
@@ -1764,7 +1820,7 @@ msgstr ""
 msgid "The season turns, and your %s mends on its own."
 msgstr ""
 
-#: scripts/game/game.gd:1220
+#: scripts/game/game.gd:1221
 msgid "The tale goes on."
 msgstr ""
 
@@ -1772,7 +1828,7 @@ msgstr ""
 msgid "The tavern"
 msgstr ""
 
-#: scripts/game/game.gd:1370
+#: scripts/game/game.gd:1378
 msgid "Their Resolve %d. Your Nerve %d of %d. They push with %d this round: Hold blocks it, Press wears them down."
 msgstr ""
 
@@ -1784,7 +1840,7 @@ msgstr ""
 msgid "Thirst"
 msgstr ""
 
-#: scripts/game/game.gd:1795
+#: scripts/game/game.gd:1806
 msgid "This is the last throw: it will be a %s."
 msgstr ""
 
@@ -1796,19 +1852,19 @@ msgstr ""
 msgid "Three riders in Harrow's black and gold, lances down, coming at a canter that is about to become a charge."
 msgstr ""
 
-#: scripts/game/game.gd:1420
+#: scripts/game/game.gd:1428
 msgid "Throw"
 msgstr ""
 
-#: scripts/game/game.gd:1395
+#: scripts/game/game.gd:1403
 msgid "Throw %d of up to %d"
 msgstr ""
 
-#: scripts/game/game.gd:1561
+#: scripts/game/game.gd:1569
 msgid "Throw it again (free)"
 msgstr ""
 
-#: scripts/game/game.gd:1730
+#: scripts/game/game.gd:1738
 msgid "Throw the selected die again; you keep the new result (1 Fate)."
 msgstr ""
 
@@ -1828,7 +1884,7 @@ msgstr ""
 msgid "Tongs"
 msgstr ""
 
-#: scripts/game/game.gd:1030
+#: scripts/game/game.gd:1031
 msgid "Translations live in the locale folder as .po files."
 msgstr ""
 
@@ -1836,23 +1892,23 @@ msgstr ""
 msgid "Treating a Wound costs %d Coin."
 msgstr ""
 
-#: scripts/game/game.gd:1301
+#: scripts/game/game.gd:1302
 msgid "Trial: clock %d"
 msgstr ""
 
-#: scripts/rules/preview.gd:164
+#: scripts/rules/preview.gd:169
 msgid "Triumph"
 msgstr ""
 
-#: scripts/game/game.gd:1364
+#: scripts/game/game.gd:1372
 msgid "Try %d of %d"
 msgstr ""
 
-#: scripts/game/game.gd:1720
+#: scripts/game/game.gd:1728
 msgid "Turn the selected die one face down (1 Fate)."
 msgstr ""
 
-#: scripts/game/game.gd:1725
+#: scripts/game/game.gd:1733
 msgid "Turn the selected die one face up (1 Fate)."
 msgstr ""
 
@@ -1880,7 +1936,7 @@ msgstr ""
 msgid "Wardens"
 msgstr ""
 
-#: scripts/game/game.gd:1586
+#: scripts/game/game.gd:1594
 msgid "Watch the tray."
 msgstr ""
 
@@ -1896,15 +1952,15 @@ msgstr ""
 msgid "Weight"
 msgstr ""
 
-#: scripts/game/game.gd:1745
+#: scripts/game/game.gd:1753
 msgid "What a Read die (3 or more) does: Expose (+50% damage) or Silence one trait."
 msgstr ""
 
-#: scripts/game/game.gd:959
+#: scripts/game/game.gd:960
 msgid "What your tales have left behind: endings, rumours, standing, and the story of every die."
 msgstr ""
 
-#: scripts/game/game.gd:1384
+#: scripts/game/game.gd:1392
 msgid "Why these dice? (optional)"
 msgstr ""
 
@@ -1914,6 +1970,10 @@ msgstr ""
 
 #: scripts/rules/foes.gd:244
 msgid "Willows"
+msgstr ""
+
+#: scripts/game/game.gd:1335
+msgid "Win: %s"
 msgstr ""
 
 #: scripts/rules/foes.gd:247
@@ -1948,28 +2008,40 @@ msgstr ""
 msgid "Wren's Hand-bell d4"
 msgstr ""
 
-#: scripts/game/game.gd:1739
+#: scripts/game/game.gd:1747
 msgid "Wren's bell"
 msgstr ""
 
-#: scripts/game/game.gd:2027
+#: scripts/game/game.gd:2038
 msgid "You can't move that: no swaps left, no room, or it is cursed."
 msgstr ""
 
-#: scripts/game/game.gd:2072
+#: scripts/game/game.gd:2083
 msgid "You carry home: %s. Sister Maud can treat them."
 msgstr ""
 
-#: scripts/game/game.gd:1803
+#: scripts/game/game.gd:1814
 msgid "You deal %d%s"
+msgstr ""
+
+#: scripts/rules/manner.gd:34
+msgid "You fall badly (your best die is set aside until the Waystone)"
+msgstr ""
+
+#: scripts/rules/manner.gd:19
+msgid "You get hurt forcing it (lose 2 Grit)"
 msgstr ""
 
 #: scripts/rules/patrons.gd:184
 msgid "You have no Wounds to treat."
 msgstr ""
 
-#: scripts/game/game.gd:920
+#: scripts/game/game.gd:921
 msgid "You have told %d tale%s at this table and found %d ending%s. Renown %d."
+msgstr ""
+
+#: scripts/rules/manner.gd:28
+msgid "You learn something worth keeping (+1 Fate)"
 msgstr ""
 
 #: scripts/rules/dice.gd:85
@@ -1984,11 +2056,11 @@ msgstr ""
 msgid "You lose 5 Coin."
 msgstr ""
 
-#: scripts/game/game.gd:1280
+#: scripts/game/game.gd:1281
 msgid "You may Defy it: spend %d Fate to turn this Fail into a Mixed. The Teller will remember."
 msgstr ""
 
-#: scripts/game/game.gd:2130
+#: scripts/game/game.gd:2141
 msgid "You picked the same dice as the table's own suggestion %d times out of %d, and beat its odds %d times. On average your picks gave up %d points of odds against it."
 msgstr ""
 
@@ -2004,15 +2076,15 @@ msgstr ""
 msgid "Your Grit starts 2 lower."
 msgstr ""
 
-#: scripts/game/game.gd:834
+#: scripts/game/game.gd:835
 msgid "Your Hand is drawn from the Pouch when a challenge begins."
 msgstr ""
 
-#: scripts/game/game.gd:1327
-msgid "Your best dice: about %d a round\nagainst Resolve %d"
+#: scripts/rules/manner.gd:18
+msgid "Your blood is up (+2 Grit)"
 msgstr ""
 
-#: scripts/game/game.gd:365
+#: scripts/game/game.gd:366
 msgid "Your dice and their stories"
 msgstr ""
 
@@ -2020,8 +2092,12 @@ msgstr ""
 msgid "Your dice, on display behind the bar. Buy plain dice, sell the ones you don't need."
 msgstr ""
 
-#: scripts/game/game.gd:2134
+#: scripts/game/game.gd:2145
 msgid "Your reasons: "
+msgstr ""
+
+#: scripts/rules/manner.gd:46
+msgid "Your strength"
 msgstr ""
 
 #: scripts/game/tavern_hub.gd:273
@@ -2052,22 +2128,26 @@ msgstr ""
 msgid "a Tide Pearl"
 msgstr ""
 
-#: scripts/game/game.gd:1807
+#: scripts/game/game.gd:1818
 msgid "block %d"
 msgstr ""
 
-#: scripts/game/game.gd:1805
+#: scripts/game/game.gd:1816
 msgid "dodge %d"
 msgstr ""
 
-#: scripts/game/game.gd:341
+#: scripts/game/game.gd:342
 msgid "endings found %d of %d: %s"
 msgstr ""
 
-#: scripts/game/game.gd:1813
+#: scripts/game/game.gd:1329
+msgid "loaded dice may be caught"
+msgstr ""
+
+#: scripts/game/game.gd:1824
 msgid "silence %s"
 msgstr ""
 
-#: scripts/game/game.gd:1809
+#: scripts/game/game.gd:1820
 msgid "trick off %d"
 msgstr ""

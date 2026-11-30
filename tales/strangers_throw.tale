@@ -94,6 +94,7 @@ Somewhere ahead a goat bleats, and stops.
   approach lore: Read the ground: small boots, and a goat's hoofprints over them.
   approach grace: Run ahead along the wall with the lantern held high.
   approach guile: Think like a girl chasing a goat. Where would you go?
+    gift: You think of the old sheepfold, and you're right (+1 Fate) :: fate 1
   > triumph: There: a scrap of red wool on a thorn, small boots in the mud, and the goat's prints over them, all heading for the ford. You're on her heels.
     do: flag trail_found; fate 1
     goto: ford
@@ -126,8 +127,10 @@ Upstream, a quarter-mile off, there's a little toll bridge with a lamp in the ke
   mod: lantern_out => progress=2
   mod: weather==gale => progress=1
   approach might: Wade straight in, brace against the current, and push.
+    price: The current slams you into the stones (lose 3 Grit) :: grit -3
   approach grace: Leap from stone to stone while they're still above the water.
   approach ward [progress=11]: Lash yourself to the old hangman's post with your belt and edge across.
+    price: The belt snaps and you crawl the last of it on your knees (1 Fatigue) :: fatigue 1
   > triumph: You come up out of the water on the far bank laughing like a fool, with the girl's scarf in your hand. It was caught on the last stone.
     do: flag crossed; flag scarf
     goto: hut
@@ -147,8 +150,10 @@ Upstream, a quarter-mile off, there's a little toll bridge with a lamp in the ke
   contest: opponent=absalom title="Old Absalom"
   mod: rallied => resolve=-2
   approach grace: Be kind. He's old, and frightened of the moor at night. So are you.
+    gift: He presses a heel of bread and a nip of gin on you (+2 Grit) :: grit 2
   approach lore: Remind him of the parish law: no bridge stays shut on a soul in peril.
   approach guile: Tell him the miller has promised him a sack of flour. The miller will, once you've told him.
+    price: He sees through the flour, and tells the whole of Holloway (lose 1 Standing with Holloway) :: standing holloway -1
   > triumph: Absalom opens the bridge, lights his lamp for you, and comes out himself with a crook and a dog. "The stone," he says. "The hounds den up there. Go on. I'll keep the lamp lit till you're back."
     do: flag crossed; flag absalom_won; regard 1
     goto: hut
@@ -231,6 +236,7 @@ The standing stone leans out of the heather like a broken tooth. On top of it, t
   challenge: kind=test difficulty=easy tries=2 title="Calming the hounds"
   approach grace: Low and slow, crouching, no sudden movements.
   approach ward: Stand between them and the stone, steady, and let them smell you.
+    price: One of them takes a mouthful of your arm (lose 2 Grit) :: grit -2
   approach lore: Somebody's dogs, once. Find the old commands they were taught.
   > triumph: The bigger hound eats from your hand, and then lies down at your feet and sighs. When you walk Pip home, both hounds trot after you at a distance, like an escort.
     do: flag hounds_fed; flag pip_found; regard 1
@@ -252,7 +258,9 @@ The standing stone leans out of the heather like a broken tooth. On top of it, t
   challenge: kind=test difficulty=easy tries=2 title="Leading the hounds away"
   approach grace: Run, and keep running, and don't fall over.
   approach guile: The goat's bell, tied to a stick, jangling off into the dark.
+    gift: You keep the goat's bell. It still rings true (+1 Fate) :: fate 1
   approach might: Hurl stones to drive them down the slope, then double back.
+    price: They turn on you instead, and you run with teeth at your heels (lose 3 Grit) :: grit -3
   > triumph: You lead them a mile into the bog and leave them there, baying at your lantern hung on a thorn bush. Back at the stone, Pip is already climbing down.
     do: flag pip_found; fate 1
     goto: gift
